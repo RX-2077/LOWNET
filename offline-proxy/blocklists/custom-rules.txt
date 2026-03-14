@@ -1,0 +1,6 @@
+# LOWNET Custom Rules — User-defined domains to block
+# Add one domain per line
+# Lines starting with # are comments
+# Example:
+# annoying-popup-site.com
+# tracker.example.org

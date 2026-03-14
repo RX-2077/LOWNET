@@ -1,0 +1,17 @@
+proxy_port: 8080
+dashboard_port: 9090
+
+cache:
+  dir: "./data/cache"
+  max_size_mb: 500
+  db_path: "./data/lownet.db"
+
+blocklists:
+  - "./blocklists/steven-black-unified.txt"
+  - "./blocklists/custom-rules.txt"
+
+whitelist_path: "./blocklists/whitelist.txt"
+
+analytics:
+  batch_interval_seconds: 5
+  max_buffer_size: 1000

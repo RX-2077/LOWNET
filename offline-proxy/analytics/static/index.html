@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOWNET Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ LOWNET</h1>
+            <p class="subtitle">Privacy Proxy Dashboard</p>
+            <div class="status-bar">
+                <span class="status-dot"></span>
+                <span id="status-text">Connected</span>
+                <label class="toggle-container">
+                    <span>Offline Mode</span>
+                    <input type="checkbox" id="offline-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card savings">
+                <div class="stat-icon">💾</div>
+                <div class="stat-value" id="bytes-saved">0 B</div>
+                <div class="stat-label">Bandwidth Saved</div>
+            </div>
+            <div class="stat-card blocked">
+                <div class="stat-icon">🛡️</div>
+                <div class="stat-value" id="blocked-count">0</div>
+                <div class="stat-label">Trackers Blocked</div>
+            </div>
+            <div class="stat-card cached">
+                <div class="stat-icon">📦</div>
+                <div class="stat-value" id="cached-count">0</div>
+                <div class="stat-label">Cache Hits</div>
+            </div>
+            <div class="stat-card total">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="total-count">0</div>
+                <div class="stat-label">Total Requests</div>
+            </div>
+        </div>
+
+        <!-- Rates Bar -->
+        <div class="rates-bar">
+            <div class="rate-item">
+                <span class="rate-label">Block Rate</span>
+                <div class="rate-bar-container">
+                    <div class="rate-bar blocked-bar" id="block-rate-bar" style="width: 0%"></div>
+                </div>
+                <span class="rate-value" id="block-rate">0%</span>
+            </div>
+            <div class="rate-item">
+                <span class="rate-label">Cache Hit Rate</span>
+                <div class="rate-bar-container">
+                    <div class="rate-bar cached-bar" id="cache-rate-bar" style="width: 0%"></div>
+                </div>
+                <span class="rate-value" id="cache-rate">0%</span>
+            </div>
+        </div>
+
+        <!-- Live Feed -->
+        <div class="feed-section">
+            <h2>Live Request Feed</h2>
+            <div class="feed-container" id="live-feed">
+                <div class="feed-empty">Waiting for requests...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MAX_FEED_ITEMS = 100;
+
+        // Format bytes to human-readable
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(Math.abs(bytes)) / Math.log(1024));
+            return (bytes / Math.pow(1024, i)).toFixed(1) + ' ' + sizes[i];
+        }
+
+        // Format timestamp
+        function formatTime(ts) {
+            return new Date(ts * 1000).toLocaleTimeString();
+        }
+
+        // Truncate URL for display
+        function truncateURL(url, max) {
+            return url.length > max ? url.substring(0, max) + '...' : url;
+        }
+
+        // Update summary stats
+        function updateSummary(data) {
+            document.getElementById('bytes-saved').textContent = formatBytes(data.bytes_saved);
+            document.getElementById('blocked-count').textContent = data.blocked_requests;
+            document.getElementById('cached-count').textContent = data.cached_requests;
+            document.getElementById('total-count').textContent = data.total_requests;
+
+            const blockRate = data.block_rate || 0;
+            const cacheRate = data.cache_hit_rate || 0;
+            document.getElementById('block-rate').textContent = blockRate.toFixed(1) + '%';
+            document.getElementById('cache-rate').textContent = cacheRate.toFixed(1) + '%';
+            document.getElementById('block-rate-bar').style.width = Math.min(blockRate, 100) + '%';
+            document.getElementById('cache-rate-bar').style.width = Math.min(cacheRate, 100) + '%';
+        }
+
+        // Add entry to live feed
+        function addFeedEntry(entry) {
+            const feed = document.getElementById('live-feed');
+            const empty = feed.querySelector('.feed-empty');
+            if (empty) empty.remove();
+
+            const item = document.createElement('div');
+            item.className = 'feed-item ' + entry.outcome;
+
+            const outcomeLabels = {
+                'blocked': '🛡️ BLOCKED',
+                'cache_hit': '📦 CACHED',
+                'proxied': '🌐 PROXIED'
+            };
+
+            item.innerHTML = `
+                <span class="feed-time">${formatTime(entry.timestamp)}</span>
+                <span class="feed-outcome">${outcomeLabels[entry.outcome] || entry.outcome}</span>
+                <span class="feed-method">${entry.method}</span>
+                <span class="feed-host">${entry.host}</span>
+                <span class="feed-url" title="${entry.url}">${truncateURL(entry.url, 60)}</span>
+                <span class="feed-latency">${entry.latency_ms}ms</span>
+            `;
+
+            feed.insertBefore(item, feed.firstChild);
+
+            // Limit feed size
+            while (feed.children.length > MAX_FEED_ITEMS) {
+                feed.removeChild(feed.lastChild);
+            }
+
+            // Animate entry
+            requestAnimationFrame(() => item.classList.add('visible'));
+        }
+
+        // Fetch initial summary
+        async function fetchSummary() {
+            try {
+                const resp = await fetch('/api/summary');
+                const data = await resp.json();
+                updateSummary(data);
+            } catch (e) {
+                console.error('Failed to fetch summary:', e);
+            }
+        }
+
+        // Offline mode toggle
+        document.getElementById('offline-toggle').addEventListener('change', async (e) => {
+            try {
+                await fetch('/api/offline', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ enabled: e.target.checked })
+                });
+            } catch (err) {
+                console.error('Failed to toggle offline:', err);
+            }
+        });
+
+        // Check offline status
+        async function checkOffline() {
+            try {
+                const resp = await fetch('/api/offline');
+                const data = await resp.json();
+                document.getElementById('offline-toggle').checked = data.offline;
+            } catch (e) { /* ignore */ }
+        }
+
+        // WebSocket connection
+        function connectWebSocket() {
+            const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const ws = new WebSocket(protocol + '//' + location.host + '/ws');
+
+            ws.onopen = () => {
+                document.getElementById('status-text').textContent = 'Connected';
+                document.querySelector('.status-dot').classList.add('active');
+            };
+
+            ws.onmessage = (event) => {
+                const entry = JSON.parse(event.data);
+                addFeedEntry(entry);
+                fetchSummary(); // Refresh stats
+            };
+
+            ws.onclose = () => {
+                document.getElementById('status-text').textContent = 'Disconnected';
+                document.querySelector('.status-dot').classList.remove('active');
+                // Reconnect after 3 seconds
+                setTimeout(connectWebSocket, 3000);
+            };
+
+            ws.onerror = () => ws.close();
+        }
+
+        // Initialize
+        fetchSummary();
+        checkOffline();
+        connectWebSocket();
+        setInterval(fetchSummary, 5000);
+    </script>
+</body>
+
+</html>

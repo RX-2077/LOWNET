@@ -1,0 +1,180 @@
+# LOWNET Blocklist — Common Trackers and Ad Domains
+# Format: one domain per line (hosts-format lines also supported: 0.0.0.0 domain)
+# Source: Subset of Steven Black's unified hosts list
+
+# --- Ad Networks ---
+0.0.0.0 doubleclick.net
+0.0.0.0 googleadservices.com
+0.0.0.0 googlesyndication.com
+0.0.0.0 adservice.google.com
+0.0.0.0 pagead2.googlesyndication.com
+0.0.0.0 tpc.googlesyndication.com
+0.0.0.0 ads.google.com
+0.0.0.0 adclick.g.doubleclick.net
+0.0.0.0 ad.doubleclick.net
+0.0.0.0 static.doubleclick.net
+0.0.0.0 m.doubleclick.net
+0.0.0.0 mediavisor.doubleclick.net
+0.0.0.0 adsatt.abcnews.starwave.com
+0.0.0.0 adsatt.espn.starwave.com
+0.0.0.0 ads.youtube.com
+0.0.0.0 youtube.cleverads.vn
+
+# --- Facebook Trackers ---
+0.0.0.0 pixel.facebook.com
+0.0.0.0 an.facebook.com
+0.0.0.0 ads.facebook.com
+0.0.0.0 www.facebook.com.tr
+
+# --- Analytics / Tracking ---
+0.0.0.0 google-analytics.com
+0.0.0.0 ssl.google-analytics.com
+0.0.0.0 www.google-analytics.com
+0.0.0.0 analytics.google.com
+0.0.0.0 hotjar.com
+0.0.0.0 static.hotjar.com
+0.0.0.0 script.hotjar.com
+0.0.0.0 mixpanel.com
+0.0.0.0 api.mixpanel.com
+0.0.0.0 cdn.mxpnl.com
+0.0.0.0 fullstory.com
+0.0.0.0 rs.fullstory.com
+0.0.0.0 heapanalytics.com
+0.0.0.0 cdn.heapanalytics.com
+0.0.0.0 mouseflow.com
+0.0.0.0 a.mouseflow.com
+0.0.0.0 segment.com
+0.0.0.0 api.segment.io
+0.0.0.0 cdn.segment.com
+0.0.0.0 amplitude.com
+0.0.0.0 api.amplitude.com
+0.0.0.0 cdn.amplitude.com
+0.0.0.0 newrelic.com
+0.0.0.0 js-agent.newrelic.com
+0.0.0.0 bam.nr-data.net
+0.0.0.0 bat.bing.com
+0.0.0.0 clarity.ms
+0.0.0.0 www.clarity.ms
+
+# --- Ad Exchanges ---
+0.0.0.0 openx.net
+0.0.0.0 us-u.openx.net
+0.0.0.0 rtb.openx.net
+0.0.0.0 pubmatic.com
+0.0.0.0 ads.pubmatic.com
+0.0.0.0 image2.pubmatic.com
+0.0.0.0 rubiconproject.com
+0.0.0.0 fastlane.rubiconproject.com
+0.0.0.0 optimized-by.rubiconproject.com
+0.0.0.0 appnexus.com
+0.0.0.0 ib.adnxs.com
+0.0.0.0 secure.adnxs.com
+0.0.0.0 adnxs.com
+0.0.0.0 prebid.adnxs.com
+0.0.0.0 criteo.com
+0.0.0.0 static.criteo.net
+0.0.0.0 bidder.criteo.com
+0.0.0.0 cas.criteo.com
+0.0.0.0 ssp.criteo.com
+0.0.0.0 taboola.com
+0.0.0.0 cdn.taboola.com
+0.0.0.0 trc.taboola.com
+0.0.0.0 api.taboola.com
+0.0.0.0 outbrain.com
+0.0.0.0 widgets.outbrain.com
+0.0.0.0 amplify.outbrain.com
+0.0.0.0 log.outbrain.com
+0.0.0.0 revContent.com
+0.0.0.0 mgid.com
+0.0.0.0 media.net
+0.0.0.0 static.media.net
+0.0.0.0 adcolony.com
+0.0.0.0 ads.yahoo.com
+0.0.0.0 advertising.com
+0.0.0.0 pixel.advertising.com
+
+# --- Malware / Phishing Domains ---
+0.0.0.0 malware-check.disconnect.me
+0.0.0.0 tracking.disconnect.me
+
+# --- Social Trackers ---
+0.0.0.0 connect.facebook.net
+0.0.0.0 platform.twitter.com
+0.0.0.0 syndication.twitter.com
+0.0.0.0 platform.linkedin.com
+0.0.0.0 snap.licdn.com
+0.0.0.0 px.ads.linkedin.com
+0.0.0.0 dc.ads.linkedin.com
+0.0.0.0 ads.linkedin.com
+0.0.0.0 widgets.pinterest.com
+0.0.0.0 log.pinterest.com
+0.0.0.0 trk.pinterest.com
+
+# --- Other Trackers ---
+0.0.0.0 scorecardresearch.com
+0.0.0.0 sb.scorecardresearch.com
+0.0.0.0 b.scorecardresearch.com
+0.0.0.0 quantserve.com
+0.0.0.0 pixel.quantserve.com
+0.0.0.0 edge.quantserve.com
+0.0.0.0 chartbeat.com
+0.0.0.0 static.chartbeat.com
+0.0.0.0 ping.chartbeat.net
+0.0.0.0 comscore.com
+0.0.0.0 beacon.krxd.net
+0.0.0.0 cdn.krxd.net
+0.0.0.0 consumer.krxd.net
+0.0.0.0 bluekai.com
+0.0.0.0 stags.bluekai.com
+0.0.0.0 tags.bluekai.com
+0.0.0.0 demdex.net
+0.0.0.0 dpm.demdex.net
+0.0.0.0 fast.fonts.net
+0.0.0.0 use.typekit.net
+0.0.0.0 p.typekit.net
+0.0.0.0 moatads.com
+0.0.0.0 z.moatads.com
+0.0.0.0 px.moatads.com
+0.0.0.0 serving-sys.com
+0.0.0.0 bs.serving-sys.com
+0.0.0.0 s.thebright.com
+0.0.0.0 everesttech.net
+0.0.0.0 adsymptotic.com
+0.0.0.0 adroll.com
+0.0.0.0 d.adroll.com
+0.0.0.0 s.adroll.com
+
+# --- Data Brokers ---
+0.0.0.0 rlcdn.com
+0.0.0.0 liadm.com
+0.0.0.0 adsrvr.org
+0.0.0.0 match.adsrvr.org
+0.0.0.0 casalemedia.com
+0.0.0.0 ad.casalemedia.com
+0.0.0.0 contextweb.com
+0.0.0.0 bh.contextweb.com
+0.0.0.0 mathtag.com
+0.0.0.0 pixel.mathtag.com
+0.0.0.0 adtech.de
+0.0.0.0 adserver.adtech.de
+
+# --- Mobile Ad SDKs ---
+0.0.0.0 app.adjust.com
+0.0.0.0 appsflyer.com
+0.0.0.0 t.appsflyer.com
+0.0.0.0 sdk.appsflyer.com
+0.0.0.0 branch.io
+0.0.0.0 api.branch.io
+0.0.0.0 cdn.branch.io
+0.0.0.0 kochava.com
+0.0.0.0 control.kochava.com
+0.0.0.0 imp.control.kochava.com
+0.0.0.0 mobileapptracking.com
+0.0.0.0 engine.mobileapptracking.com
+
+# --- Fingerprinting ---
+0.0.0.0 cdn.ravenjs.com
+0.0.0.0 cdn.cookielaw.org
+0.0.0.0 geolocation.onetrust.com
+0.0.0.0 privacymanager.io
+0.0.0.0 privacy-mgmt.com
